@@ -690,3 +690,23 @@ nav a {
     color: #52645c;
     margin-bottom: 0;
 }
+/* ==================== RESEARCH TEXT ALIGNMENT ==================== */
+
+
+
+#research .cards article p {
+    text-align: left;
+    word-spacing: normal;
+    letter-spacing: normal;
+    hyphens: none;
+    line-height: 1.7;
+    text-wrap: pretty;
+}
+
+/* Mobile readability */
+
+@media (max-width: 600px) {
+    #research .cards article p {
+        text-align: left;
+    }
+}
