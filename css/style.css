@@ -1,0 +1,692 @@
+:root{--dark:#123f3b;--teal:#00747a;--cream:#f6f3e9;--yellow:#f0d547;--ink:#203732}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:95px}body{margin:0;font:17px/1.65 system-ui,-apple-system,sans-serif;color:var(--ink);background:white}a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #007d83;outline-offset:4px}.wrap{width:min(1160px,90%);margin:auto}header{position:sticky;top:0;background:white;border-bottom:1px solid #dce4df;z-index:10}.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:84px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:13px;font-weight:800;line-height:1.4;letter-spacing:.04em}.brand small{display:block;font-weight:500;letter-spacing:0}.mark{display:grid;place-items:center;background:var(--dark);color:white;width:50px;height:50px;border-radius:50%}nav{display:flex;align-items:center;gap:24px}nav a{text-decoration:none;font-size:14px;font-weight:650}nav a:hover,.plain:hover{text-decoration:underline}.button{display:inline-block;background:var(--dark);color:white;padding:12px 22px;border-radius:5px;text-decoration:none;font-weight:700;font-size:15px}.button:hover{filter:brightness(.93)}.yellow{background:var(--yellow);color:var(--dark)}.plain{display:inline-block;margin:14px 0 0 14px;font-size:15px;font-weight:700}.hero{background:var(--cream);padding:85px 0}.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:55px}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.15em;color:var(--teal);margin:0 0 20px}h1,h2,h3{line-height:1.12;margin:0 0 20px;color:var(--dark)}h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(50px,6.5vw,88px);letter-spacing:-.055em}h1 em{color:var(--teal)}h2{font-family:Georgia,serif;font-size:clamp(35px,4.5vw,55px);font-weight:500;letter-spacing:-.035em}h3{font-size:23px}.lead{font-size:21px;max-width:620px;margin:0 0 26px}.hero-art svg{width:100%;display:block}.hero-art span{display:block;text-align:center;font-size:11px;letter-spacing:.15em;margin-top:16px}.network{background:var(--dark);color:white;padding:18px 0;font-size:14px}.network .wrap{display:flex;justify-content:space-between;gap:15px}.network a{color:#f0d547}.section{padding:80px 0}.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}.split p:first-child{margin-top:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}.cards article{background:white;border:1px solid #dbe4dc;border-radius:10px;padding:28px}.cards p{margin-bottom:0}.num{display:block;color:var(--teal);font-size:13px;font-weight:800;letter-spacing:.08em;margin-bottom:28px}.tinted{background:#eef3ec}.intro{max-width:720px}.symbol{display:grid;place-items:center;height:125px;border-radius:6px;font-size:70px;margin-bottom:24px;color:var(--dark)}.plant{background:#dbe6d2}.ferm{background:#f6e5b5}.cell{background:#cce4e5}.subheading{margin-top:40px}.avatar{height:135px;width:135px;border-radius:50%;display:grid;place-items:center;background:#e4ebe0;color:#496459;font-size:28px;margin:0 auto 22px}.team{text-align:center}.note{color:#52645c;font-size:14px;margin-top:24px}.join{background:var(--dark);color:white}.join h2,.join .eyebrow{color:white}footer{background:#102f2c;color:white;padding:36px 0}footer p{font-size:14px}footer small{color:#d2e0d8}.skip{position:absolute;left:-10000px}.skip:focus{left:10px;top:10px;background:white;z-index:30;padding:8px}#menu{display:none;background:white;border:1px solid var(--dark);padding:8px 14px;border-radius:4px;font:inherit;color:var(--dark)}@media(max-width:850px){.nav{flex-wrap:wrap;padding:15px 0;min-height:70px}#menu{display:block}nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:12px;padding:10px 0}nav.open{display:flex}.hero-grid,.split{grid-template-columns:1fr;gap:25px}.hero{padding:45px 0}.hero-art{max-width:390px}.cards{grid-template-columns:1fr}.section{padding:50px 0}.network .wrap{flex-direction:column}.lead{font-size:18px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Upcoming and past events */
+
+.event-list {
+    margin-top: 60px;
+}
+
+.event-list h3 {
+    font-size: 28px;
+    color: #123F3B;
+    margin: 35px 0 20px;
+}
+
+.upcoming-event {
+    background: #F6F3E9;
+    border-left: 5px solid #007D83;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.past-events-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.event-card {
+    background: #ffffff;
+    border: 1px solid #dce5df;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.event-placeholder {
+    height: 280px;
+    background: #dfe8d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #528b70;
+}
+
+.event-content {
+    padding: 25px;
+}
+
+.event-content h4,
+.upcoming-event h4 {
+    font-size: 22px;
+    color: #123F3B;
+    margin-bottom: 10px;
+}
+
+.event-card img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+@media (max-width: 700px) {
+    .past-events-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ==================== OFFICIAL CHAPTER LOGO ==================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    max-width: 70%;
+}
+
+.brand .chapter-logo {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    height: auto;
+    max-height: 65px;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.nav {
+    min-height: 90px;
+    gap: 20px;
+}
+
+nav a {
+    white-space: nowrap;
+}
+
+/* Mobile logo */
+
+@media (max-width: 850px) {
+    .brand .chapter-logo {
+        width: 190px;
+        max-height: 50px;
+    }
+}
+
+/* ==================== MEET THE TEAM ==================== */
+
+.team-heading {
+    font-size: 30px;
+    color: var(--dark);
+    margin: 55px 0 25px;
+}
+
+/* Faculty advisor profile */
+
+.faculty-profile {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: center;
+    gap: 35px;
+    background: white;
+    border: 1px solid #dbe4dc;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+.faculty-photo {
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.faculty-info h3 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.team-role {
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 16px;
+    margin: 8px 0;
+}
+
+.academic-title {
+    font-size: 16px;
+    color: #52645c;
+    margin-bottom: 18px;
+}
+
+.team-bio {
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Founders and executive members */
+
+.founders-grid,
+.executives-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.member-card {
+    background: white;
+    border: 1px solid #dbe4dc;
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    min-width: 0;
+}
+
+.founders-grid .member-card {
+    width: calc((100% - 48px) / 3);
+}
+
+.executives-grid .member-card {
+    width: calc((100% - 72px) / 4);
+}
+
+.member-placeholder,
+.member-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.member-placeholder {
+    background: #e4ebe0;
+    color: #496459;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.member-photo {
+    display: block;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.member-card h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.member-card .team-bio {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Tablet layout */
+
+@media (max-width: 900px) {
+
+    .founders-grid .member-card,
+    .executives-grid .member-card {
+        width: calc((100% - 24px) / 2);
+    }
+
+    .faculty-profile {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 25px;
+        padding: 25px;
+    }
+
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+
+    .faculty-profile {
+        grid-template-columns: 1fr;
+    }
+
+    .faculty-photo {
+        max-width: 260px;
+        margin: auto;
+    }
+
+    .founders-grid .member-card,
+    .executives-grid .member-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .team-heading {
+        font-size: 26px;
+    }
+
+}
+/* ==================== TEAM IMAGE AND LAYOUT FIX ==================== */
+
+#team img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Faculty advisor */
+
+#team .faculty-profile {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: center;
+    gap: 35px;
+    background: white;
+    border: 1px solid #dbe4dc;
+    border-radius: 12px;
+    padding: 30px;
+}
+
+#team .faculty-photo {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Founders and executive members */
+
+#team .founders-grid,
+#team .executives-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+#team .member-card {
+    background: white;
+    border: 1px solid #dbe4dc;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    min-width: 0;
+}
+
+#team .founders-grid .member-card {
+    width: calc((100% - 48px) / 3);
+}
+
+#team .executives-grid .member-card {
+    width: calc((100% - 72px) / 4);
+}
+
+/* Consistent photograph sizes for EVERY member */
+
+#team .member-photo,
+#team .member-placeholder {
+    width: 200px;
+    max-width: 100%;
+    height: 200px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+    margin: 0 auto 20px;
+}
+
+#team .member-placeholder {
+    background: #e4ebe0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#team .member-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+#team .team-role {
+    color: #00747a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#team .team-bio {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+#team .team-heading {
+    font-size: 28px;
+    margin: 45px 0 25px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    #team .founders-grid .member-card,
+    #team .executives-grid .member-card {
+        width: calc((100% - 24px) / 2);
+    }
+}
+
+@media (max-width: 600px) {
+    #team .faculty-profile {
+        grid-template-columns: 1fr;
+    }
+
+    #team .faculty-photo {
+        margin: auto;
+    }
+
+    #team .founders-grid .member-card,
+    #team .executives-grid .member-card {
+        width: 100%;
+        max-width: 350px;
+    }
+}
+/* ==================== TEAM BIOGRAPHY FORMATTING ==================== */
+
+/* Faculty advisor biography */
+
+#team .faculty-info .team-bio {
+    text-align: justify;
+    hyphens: none;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* Consistent name alignment */
+
+#team .member-card h3 {
+    min-height: 26px;
+    margin-bottom: 8px;
+}
+
+/* Consistent position alignment */
+
+#team .member-card .team-role {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0 15px;
+}
+
+/* Clean biographies for all student members */
+
+#team .member-card .team-bio {
+    text-align: left;
+    hyphens: none;
+    word-spacing: normal;
+    letter-spacing: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 0;
+    margin-bottom: 0;
+}
+
+/* Mobile readability */
+
+@media (max-width: 600px) {
+    #team .faculty-info .team-bio {
+        text-align: left;
+    }
+}
+/* Executive card width */
+
+#team .executives-grid .member-card {
+    width: calc((100% - 48px) / 3);
+}
+
+/* Biography alignment */
+
+#team .member-card .team-bio {
+    text-align: justify;
+    text-align-last: left;
+    text-justify: inter-word;
+    hyphens: none;
+    word-spacing: normal;
+    letter-spacing: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 900px) {
+    #team .executives-grid .member-card {
+        width: calc((100% - 24px) / 2);
+    }
+}
+
+@media (max-width: 600px) {
+    #team .executives-grid .member-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    #team .member-card .team-bio {
+        text-align: left;
+    }
+}
+/* ==================== EVENT PHOTO GALLERY ==================== */
+
+
+.event-card .event-cover {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    object-position: center;
+    background: #eef3ec;
+    display: block;
+}
+
+.event-gallery-details {
+    margin-top: 20px;
+}
+
+.event-gallery-details summary {
+    color: #00747a;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.event-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.event-gallery img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.event-gallery img:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    height: auto;
+}
+
+/* ==================== EVENT INFORMATION ==================== */
+
+.event-meta {
+    color: #00747a;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 8px 0 16px;
+}
+
+.event-description {
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: justify;
+    hyphens: none;
+    word-spacing: normal;
+}
+
+/* Prevent the second card from stretching
+   when the first gallery is opened */
+
+.past-events-grid {
+    align-items: start;
+}
+
+@media (max-width: 600px) {
+    .event-description {
+        text-align: left;
+    }
+}
+/* ==================== HOMEPAGE RESEARCH PHOTOGRAPH ==================== */
+
+.hero-art {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-photo {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    max-height: 520px;
+    height: auto;
+    object-fit: contain;
+    border-radius: 18px;
+}
+
+.hero-caption {
+    font-size: 12px;
+    color: #52645c;
+    text-align: center;
+    line-height: 1.5;
+    margin: 12px 0 0;
+}
+
+/* Mobile homepage photograph */
+
+@media (max-width: 850px) {
+    .hero-photo {
+        max-width: 350px;
+        max-height: 420px;
+    }
+
+    .hero-art {
+        margin: 0 auto;
+    }
+}
+/* ==================== SCIENCE & INNOVATION PHOTOGRAPHS ==================== */
+
+#research .research-photo {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    object-position: center;
+    background: #ffffff;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+/* ==================== GET INVOLVED & MEMBERSHIP ==================== */
+
+#join .split {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+#join .join-info p {
+    line-height: 1.7;
+}
+
+#join .join-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 20px;
+    margin-top: 28px;
+}
+
+#join .global-project-link {
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Membership QR code card */
+
+#join .membership-card {
+    background: #ffffff;
+    color: #123f3b;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+}
+
+#join .membership-card h3 {
+    color: #123f3b;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+#join .membership-qr {
+    display: block;
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 15px;
+}
+
+#join .membership-caption {
+    font-size: 16px;
+    font-weight: 700;
+    color: #123f3b;
+    margin: 10px 0;
+}
+
+#join .membership-note {
+    font-size: 13px;
+    color: #52645c;
+    margin-bottom: 0;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 850px) {
+    #join .split {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    #join .membership-card {
+        max-width: 320px;
+    }
+}
+/* ==================== UPCOMING EVENT STATUS ==================== */
+
+.event-status {
+    display: inline-block;
+    background: #ffffff;
+    color: #00747a;
+    border: 1px solid #dce5df;
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.upcoming-event h4 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.event-update {
+    font-size: 14px;
+    font-style: italic;
+    color: #52645c;
+    margin-bottom: 0;
+}
