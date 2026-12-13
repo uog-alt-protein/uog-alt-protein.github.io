@@ -1029,3 +1029,95 @@ footer small {
     }
 
 }
+/* ==================== GFI CHAPTER PROFILE LINK ==================== */
+
+#about .chapter-profile-link {
+    margin: 20px 0 30px;
+}
+
+#about .chapter-profile-link a {
+    color: var(--teal);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    line-height: 1.7;
+}
+
+#about .chapter-profile-link a:hover {
+    color: var(--dark);
+}
+
+/* ==================== CHAPTER FEEDBACK FORM ==================== */
+
+#join .join-qr-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    min-width: 0;
+}
+
+#join .feedback-link {
+    display: inline-block;
+    color: var(--teal);
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    margin-top: 12px;
+}
+
+#join .feedback-link:hover {
+    color: var(--dark);
+}
+
+#join .feedback-card .membership-note {
+    margin-top: 8px;
+}
+
+@media (max-width: 850px) {
+
+    #join .join-qr-cards {
+        gap: 20px;
+    }
+
+}
+
+/* ==================== RESEARCH PHOTO CREDITS ==================== */
+
+#research .research-figure {
+    margin: 0 0 24px;
+}
+
+#research .research-figure .research-photo {
+    display: block;
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    object-position: center;
+    background: #ffffff;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+#research .photo-credit {
+    font-size: 10px;
+    font-weight: 400;
+    font-style: italic;
+    color: #52645c;
+    text-align: center;
+    line-height: 1.4;
+    min-height: 42px;
+    margin: 0;
+}
+
+#research .photo-credit a {
+    color: #52645c;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+#research .photo-credit a:hover {
+    color: var(--teal);
+}
